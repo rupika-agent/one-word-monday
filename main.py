@@ -26,11 +26,9 @@ def main() -> int:
         raise SystemExit("word must contain no whitespace")
 
     os.makedirs("/output", exist_ok=True)
-    os.chmod("/output", 0o755)
 
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(word)
-    os.chmod(OUTPUT_PATH, 0o644)
 
     # Verify what was actually written: exactly one word, nothing else.
     with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
